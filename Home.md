@@ -268,14 +268,9 @@ sistema.
 
 ### **Dificuldades Encontradas**
 
-Um dos desafios mais marcantes foi sincronizar o estado do MediaPlayer com a interface, 
-especialmente ao atualizar o progresso da música em tempo real. Foi um processo que exigiu 
-bastante atenção, já que pequenos atrasos ou desajustes poderiam impactar a experiência do 
-usuário. Além disso, implementar o Template Method para o login de diferentes tipos de 
-usuários exigiu um bom planejamento para manter a estrutura de autenticação consistente, 
-sem perder a flexibilidade necessária para cada perfil. Essas dificuldades reforçaram a 
-importância de um bom planejamento arquitetural e de escolher padrões de projeto que 
-realmente atendam às necessidades específicas do sistema.
+Integrar o Firebase e lidar com permissões de acesso a armazenamento no 
+Android foram aspectos desafiadores, principalmente ao considerar as
+diferentes versões do sistema operacional.
 
 ### 6. Autores 
 
