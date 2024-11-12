@@ -17,6 +17,13 @@ objetos, padrões de projeto e práticas de boas práticas de desenvolvimento, e
 contexto do desenvolvimento Android.
 
 ## Prints das telas
+Login:
+![image](https://github.com/user-attachments/assets/f2aeed31-f7ac-4655-95db-fcd7db6aed0e)
+Registrar:
+![image](https://github.com/user-attachments/assets/2281e799-b681-4433-bb56-6330e99ad0ee)
+Principal:
+![image](https://github.com/user-attachments/assets/6865abfd-9223-400a-83e3-9eb81b01a5dd)
+Player:
 
 
 # 2. Padrões de Projeto
