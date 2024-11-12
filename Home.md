@@ -24,6 +24,8 @@ Registrar:
 Principal:
 ![image](https://github.com/user-attachments/assets/6865abfd-9223-400a-83e3-9eb81b01a5dd)
 Player:
+![image](https://github.com/user-attachments/assets/57d6ca5f-3412-4f01-8266-50d72970c063)
+
 
 
 # 2. Padrões de Projeto
@@ -71,7 +73,6 @@ public class MediaPlayerSingleton {
  }
  return instance;
  }
- public static int currentIndex = -1;
 }
 ``````
 ### **Adapter (RecyclerView)**
@@ -95,38 +96,78 @@ public class MusicListAdapter extends RecyclerView.Adapter<MusicListAdapter.View
 O padrão Observer atualização da interface enquanto a música é reproduzida com o uso de Handler
 para atualizar o SeekBar e outras informações. A interface gráfica "observa" o progresso da música e 
 atualiza a barra de progresso e o botão de play/pause em tempo real.
-new Handler().postDelayed(this, 100); // Atualiza o SeekBar a cada 100ms para refletir o progresso da 
-música
+ seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if(mediaPlayer!=null && fromUser){
+                    mediaPlayer.seekTo(progress);
+                }
+            }
 
-### **Strategy (Organização de Playlist)**
+### **Strategy (Permisões de acordo com versão do Android)**
 
-O Strategy permite que a lista de músicas seja organizada de diferentes formas, como por 
-gênero, artista, ou título. Ao implementar o Strategy, diferentes algoritmos de organização 
-podem ser intercambiáveis sem modificar a estrutura principal da playlist. Isso permite que a 
-aplicação selecione uma organização específica conforme a preferência do usuário, deixando o 
-código da playlist mais flexível e extensível.
+O Strategy permite que as ações necessárias para o pedido de permissões seja lidado pelas versões <= andorid 12 e >= android 13.
+Organização: Cada lógica específica de versão está isolada, o que facilita a manutenção e extensão do código.
+
+Extensibilidade: Adicionar novas versões (caso sejam necessárias permissões diferentes no futuro) é simples, bastando implementar novas estratégias.
+
+Desacoplamento: A MainActivity não precisa conhecer detalhes das permissões específicas de cada versão.
 ```ruby
-import java.util.List;
-public class Playlist {
- private List<Music> songs;
- private PlaylistStrategy strategy;
- public Playlist(List<Music> songs) {
- this.songs = songs;
- }
- // Método para definir a estratégia de organização
- public void setStrategy(PlaylistStrategy strategy) {
- this.strategy = strategy;
- }
- // Método para organizar a playlist conforme a estratégia atual
- public void organizePlaylist() {
- if (strategy != null) {
- strategy.organize(songs);
- }
- }
- public List<Music> getSongs() {
- return songs;
- }
+
+public interface PermissionStrategy {
+    boolean permissionCheck();
+    void permissionRequest();
 }
+
+public class Android12Permission implements PermissionStrategy {
+    private final Context context;
+
+        public Android12Permission(Context context) {
+        this.context = context;
+    }
+
+    @Override
+    public boolean permissionCheck() {
+        int result = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE);
+        return result == PackageManager.PERMISSION_GRANTED;
+    }
+
+
+
+    @Override
+    public void permissionRequest() {
+        if (ActivityCompat.shouldShowRequestPermissionRationale((MainActivity) context, Manifest.permission.READ_MEDIA_AUDIO)) {
+            Toast.makeText(context, "Read permission is needed to this work!..", Toast.LENGTH_SHORT).show();
+        } else {
+            ActivityCompat.requestPermissions((MainActivity) context, new String[]{Manifest.permission.READ_MEDIA_AUDIO}, 123);
+        }
+    }
+}
+
+public class Android13Permission implements PermissionStrategy {
+    private final Context context;
+
+    public Android13Permission(Context context) {
+        this.context = context;
+    }
+
+    @Override
+    public boolean permissionCheck() {
+        int result = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO);
+        return result == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void permissionRequest() {
+        if (ActivityCompat.shouldShowRequestPermissionRationale((MainActivity) context, Manifest.permission.READ_EXTERNAL_STORAGE)) {
+            Toast.makeText(context, "Read permission is needed to this work!.", Toast.LENGTH_SHORT).show();
+        } else {
+            ActivityCompat.requestPermissions((MainActivity) context, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 123);
+        }
+    }
+}
+
+
 ``````
 # 3. Princípios de Projeto
 
