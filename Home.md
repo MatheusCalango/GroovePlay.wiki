@@ -32,10 +32,11 @@ Player:
 
 ### **Template Method (Login)**
 
-Aplicado ao processo de registro de usuário.
-define o fluxo de registro e permite que subclasses, com a 
-implementem métodos específicos para verificar se o usuário
-já existe e salvar os dados.
+A classe define um fluxo de etapas fixas para o processo de login, 
+que inclui validação de credenciais, autenticação e redirecionamento 
+para a tela principal. Algumas dessas etapas são implementadas 
+na própria classe, enquanto outras (como a validação e autenticação) 
+são deixadas abstratas para que subclasses as definam conforme necessário.
 
 ```ruby
  public abstract class UserLoginTemplate {
