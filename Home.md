@@ -32,10 +32,11 @@ Player:
 
 ### **Template Method (Login)**
 
-O Template Method foi aplicado no fluxo de login para definir uma sequência padrão de 
-autenticação que pode ser adaptada de acordo com o tipo de usuário (por exemplo, usuário 
-comum ou administrador). Esse padrão ajuda a manter a estrutura de autenticação consistente, 
-com flexibilidade para ajustar o comportamento específico em subclasses.
+Aplicado ao processo de registro de usuário.
+define o fluxo de registro e permite que subclasses, com a 
+implementem métodos específicos para verificar se o usuário
+já existe e salvar os dados.
+
 ```ruby
  public abstract class UserLoginTemplate {
 
