@@ -96,6 +96,7 @@ public class MusicListAdapter extends RecyclerView.Adapter<MusicListAdapter.View
 O padrão Observer atualização da interface enquanto a música é reproduzida com o uso de Handler
 para atualizar o SeekBar e outras informações. A interface gráfica "observa" o progresso da música e 
 atualiza a barra de progresso e o botão de play/pause em tempo real.
+```ruby
  seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -103,7 +104,7 @@ atualiza a barra de progresso e o botão de play/pause em tempo real.
                     mediaPlayer.seekTo(progress);
                 }
             }
-
+````````
 ### **Strategy (Permisões de acordo com versão do Android)**
 
 O Strategy permite que as ações necessárias para o pedido de permissões seja lidado pelas versões <= andorid 12 e >= android 13.
